@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Finding a Meeting Time</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:wght@400;500;600&family=Playfair+Display:wght@600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="masthead newsprint-texture">
+        <div class="masthead-title">
+          <p class="eyebrow">Scheduling Made Easier</p>
+          <h1>Meet Across<br />the Clock</h1>
+          <p class="dek">
+            Line up shared working hours across timezones, and copy paste timeslot suggestions into your emails.
+          </p>
+        </div>
+        <div class="masthead-controls inverted-panel">
+          <div class="window-row">
+            <div>
+              <p class="section-label">Work Window</p>
+            </div>
+            <div class="window-inputs">
+              <select id="work-start" aria-label="Work start time"></select>
+              <span>to</span>
+              <select id="work-end" aria-label="Work end time"></select>
+            </div>
+          </div>
+          <div class="window-row">
+            <div>
+              <p class="section-label">Rest Window</p>
+            </div>
+            <div class="window-inputs">
+              <select id="rest-start" aria-label="Rest start time"></select>
+              <span>to</span>
+              <select id="rest-end" aria-label="Rest end time"></select>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="app-layout">
+        <section class="world-clocks-section">
+          <div class="section-heading">
+            <p class="section-label">World Clock</p>
+          </div>
+          <section class="world-clocks" id="world-clocks" aria-label="Selected world clocks"></section>
+        </section>
+
+        <section class="scheduler-panel card" aria-label="Day scheduler">
+          <div class="panel-head scheduler-head">
+            <div class="date-head">
+              <div class="day-nav">
+                <button id="prev-day" type="button" class="nav-button" aria-label="Previous day">&lt;</button>
+                <input id="date-picker" type="date" aria-label="Choose date" />
+                <button id="next-day" type="button" class="nav-button" aria-label="Next day">&gt;</button>
+              </div>
+              <h2 id="date-label"></h2>
+            </div>
+            <div class="scheduler-tools">
+              <button
+                id="confirm-selection"
+                type="button"
+                class="nav-button confirm-selection-button hidden"
+                aria-label="Confirm selected slot"
+              >
+                ✓
+              </button>
+              <div class="schedule-add">
+                <button id="add-timezone-trigger" type="button" class="add-timezone-trigger" aria-label="Add a timezone">
+                  +
+                </button>
+                <select id="timezone-select" aria-label="Add a timezone" hidden></select>
+              </div>
+            </div>
+          </div>
+          <div class="status-banner hidden" id="status-banner"></div>
+          <div class="scroll-indicator-wrap">
+            <span class="scroll-label">Viewport</span>
+            <div class="scroll-indicator-track">
+              <div class="scroll-indicator-thumb" id="scroll-thumb"></div>
+            </div>
+          </div>
+          <div class="day-grid-shell" id="day-grid-shell">
+            <div class="day-grid" id="day-grid"></div>
+          </div>
+        </section>
+
+        <section class="summary-panel card inverted-panel" aria-label="Meeting copy output">
+          <div class="panel-head compact output-head">
+            <div>
+              <p class="section-label">Email Copy</p>
+              <h2>Selected Time</h2>
+            </div>
+            <button id="clear-selections" type="button" class="ghost-button">
+              Clear
+            </button>
+          </div>
+          <p class="selection-status" id="selection-status" aria-live="polite"></p>
+          <div class="selection-chips" id="selection-chips"></div>
+          <textarea
+            id="output-box"
+            spellcheck="false"
+            aria-label="Copy-ready meeting text"
+            placeholder="Select a start slot, then an end slot, and confirm the timeslot to generate copy-ready meeting text."
+          ></textarea>
+          <button id="copy-output" type="button" class="primary-button">
+            Copy text
+          </button>
+          <p id="copy-feedback" class="copy-feedback" aria-live="polite"></p>
+        </section>
+      </main>
+
+      <footer class="page-footer">
+        <p>Edition: Vol. 1.0</p>
+        <p></p>
+        <p>made by <a href="https://x.com/kyaobetsu" target="_blank" rel="noreferrer noopener">@kyaobetsu</a></p>
+      </footer>
+    </div>
+    <script src="timezone-groups.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

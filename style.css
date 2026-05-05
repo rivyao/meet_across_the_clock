@@ -1,0 +1,839 @@
+:root {
+  --bg: #f9f9f7;
+  --fg: #111111;
+  --muted: #737373;
+  --muted-strong: #525252;
+  --surface: #f9f9f7;
+  --surface-muted: #e5e5e0;
+  --surface-hover: #f1f1ed;
+  --accent: #cc0000;
+  --available: #dce9d8;
+  --partial: #f9f9f7;
+  --blocked: #e5e5e0;
+  --border: #111111;
+  --shadow-hard: 4px 4px 0 0 #111111;
+  --container: 1280px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' viewBox='0 0 4 4'%3E%3Cpath fill='%23111111' fill-opacity='0.04' d='M1 3h1v1H1V3zm2-2h1v1H3V1z'/%3E%3C/svg%3E");
+  color: var(--fg);
+  font-family: "Inter", "Helvetica Neue", sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button,
+input,
+select,
+textarea,
+.card,
+.clock-card,
+.selection-chip,
+.scroll-indicator-track,
+.scroll-indicator-thumb {
+  border-radius: 0;
+}
+
+.page-shell {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.masthead,
+.card,
+.page-footer {
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  margin-bottom: 16px;
+}
+
+.masthead > * {
+  min-width: 0;
+  padding: 20px;
+}
+
+.masthead-title {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  border-right: 1px solid var(--border);
+}
+
+.masthead-controls {
+  display: grid;
+  gap: 0;
+  padding: 0;
+}
+
+.masthead h1,
+.panel-head h2,
+.clock-time,
+.time-column-header strong {
+  font-family: "Playfair Display", "Times New Roman", serif;
+}
+
+.masthead h1 {
+  margin: 0;
+  font-size: clamp(3.6rem, 8vw, 7.2rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.eyebrow,
+.section-label,
+.clock-label,
+.clock-meta,
+.timezone-meta,
+.scroll-label,
+.copy-feedback,
+.time-column-header span,
+.time-label,
+.slot-status,
+.window-inputs span,
+.page-footer p,
+label {
+  font-family: "JetBrains Mono", "Courier New", monospace;
+}
+
+.eyebrow,
+.section-label {
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  color: var(--accent);
+}
+
+.dek,
+.window-copy,
+.selection-status {
+  margin: 0;
+  font-family: "Lora", Georgia, serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--muted-strong);
+}
+
+.inverted-panel {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.inverted-panel .window-copy,
+.inverted-panel .section-label,
+.inverted-panel .selection-status,
+.inverted-panel .copy-feedback {
+  color: rgba(249, 249, 247, 0.78);
+}
+
+.newsprint-texture {
+  position: relative;
+}
+
+.newsprint-texture::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(0deg, transparent 98%, rgba(0, 0, 0, 0.02) 100%),
+    linear-gradient(90deg, transparent 98%, rgba(0, 0, 0, 0.02) 100%);
+  background-size: 3px 3px;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.newsprint-texture > * {
+  position: relative;
+  z-index: 1;
+}
+
+.window-row {
+  display: grid;
+  gap: 10px;
+  padding: 20px;
+  border-bottom: 1px solid rgba(249, 249, 247, 0.2);
+}
+
+.window-row:last-child {
+  border-bottom: 0;
+}
+
+.window-inputs {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 8px;
+  align-items: center;
+}
+
+.window-inputs span {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.masthead-controls select {
+  border-color: var(--bg);
+  background: transparent;
+  color: var(--bg);
+  font-family: "JetBrains Mono", "Courier New", monospace;
+}
+
+.app-layout {
+  display: grid;
+  gap: 16px;
+}
+
+.world-clocks-section,
+.section-heading {
+  display: grid;
+  gap: 10px;
+}
+
+.world-clocks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border: 1px solid var(--border);
+}
+
+.clock-card {
+  position: relative;
+  padding: 18px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  transition:
+    transform 200ms ease-out,
+    box-shadow 200ms ease-out,
+    background-color 200ms ease-out;
+}
+
+.clock-card:nth-child(4n) {
+  border-right: 0;
+}
+
+.world-clock-head,
+.time-column-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.world-clock-body,
+.time-column-body {
+  display: grid;
+  gap: 6px;
+}
+
+.world-clock-select {
+  font-family: "JetBrains Mono", "Courier New", monospace;
+}
+
+.clock-card:hover {
+  border-color: var(--border);
+  box-shadow: none;
+  transform: none;
+}
+
+.clock-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.clock-time {
+  display: block;
+  font-size: clamp(1.9rem, 2.8vw, 2.8rem);
+  line-height: 0.9;
+}
+
+.clock-meta,
+.timezone-meta,
+.scroll-label,
+.copy-feedback,
+.time-column-header span,
+.time-label,
+.slot-status,
+label,
+.page-footer p {
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.clock-meta,
+.timezone-meta,
+.time-column-header span,
+.time-label,
+label,
+.page-footer p {
+  color: var(--muted);
+}
+
+.card {
+  padding: 0;
+}
+
+.scheduler-panel,
+.summary-panel {
+  min-width: 0;
+  padding: 20px;
+}
+
+.summary-panel {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.selection-status {
+  min-height: 28px;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 18px;
+}
+
+.scheduler-head {
+  align-items: start;
+}
+
+.date-head {
+  display: grid;
+  gap: 14px;
+}
+
+.panel-head.compact {
+  align-items: center;
+}
+
+.panel-head h2 {
+  margin: 6px 0 0;
+  font-size: 2.2rem;
+  line-height: 0.95;
+}
+
+.scheduler-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.day-nav,
+.schedule-add {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.schedule-add select {
+  min-width: 190px;
+  font-family: "JetBrains Mono", "Courier New", monospace;
+  width: auto;
+}
+
+.confirm-selection-button {
+  padding: 0 12px;
+  font-family: "JetBrains Mono", "Courier New", monospace;
+  font-size: 1rem;
+}
+
+#date-picker {
+  font-family: "JetBrains Mono", "Courier New", monospace;
+  width: auto;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg);
+}
+
+input,
+select,
+.nav-button,
+.primary-button,
+.ghost-button,
+.clock-remove,
+.timezone-remove,
+.add-timezone-trigger,
+.column-zone-trigger {
+  min-height: 44px;
+}
+
+input,
+select {
+  padding: 0 12px;
+}
+
+input[type="date"],
+select {
+  appearance: none;
+}
+
+.nav-button,
+.primary-button,
+.ghost-button,
+.clock-remove,
+.timezone-remove,
+.add-timezone-trigger,
+.column-zone-trigger {
+  min-width: 44px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  transition:
+    transform 200ms ease-out,
+    background-color 200ms ease-out,
+    color 200ms ease-out,
+    box-shadow 200ms ease-out;
+}
+
+.nav-button:hover,
+.primary-button:hover,
+.ghost-button:hover,
+.clock-remove:hover,
+.timezone-remove:hover,
+.add-timezone-trigger:hover,
+.column-zone-trigger:hover {
+  box-shadow: var(--shadow-hard);
+  transform: translate(-2px, -2px);
+}
+
+.nav-button:hover,
+.ghost-button:hover {
+  background: var(--surface-hover);
+}
+
+.primary-button,
+.ghost-button {
+  padding: 0 14px;
+  font-family: "JetBrains Mono", "Courier New", monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.primary-button {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.summary-panel textarea,
+.summary-panel .ghost-button {
+  border-color: var(--bg);
+  background: transparent;
+  color: var(--bg);
+}
+
+.summary-panel .primary-button:hover,
+.summary-panel .ghost-button:hover {
+  background: var(--fg);
+  color: var(--bg);
+  box-shadow: 4px 4px 0 0 var(--bg);
+}
+
+.clock-remove,
+.timezone-remove,
+.add-timezone-trigger {
+  padding: 0;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.clock-remove[hidden],
+.timezone-remove[hidden] {
+  visibility: hidden;
+}
+
+.column-zone-trigger {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  text-align: left;
+}
+
+.column-zone-trigger:hover {
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+.column-zone-select {
+  min-height: 40px;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--border);
+}
+
+.status-banner {
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--accent);
+  background: rgba(204, 0, 0, 0.06);
+  color: var(--fg);
+  font-family: "JetBrains Mono", "Courier New", monospace;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hidden {
+  display: none;
+}
+
+.scroll-indicator-wrap {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.scroll-indicator-track {
+  position: relative;
+  width: 140px;
+  height: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  overflow: hidden;
+}
+
+.scroll-indicator-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 32px;
+  background: var(--fg);
+}
+
+.day-grid-shell {
+  position: relative;
+  overflow: auto;
+  max-height: 72vh;
+}
+
+.day-grid {
+  display: grid;
+  gap: 0;
+  min-width: fit-content;
+  border-left: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+}
+
+.day-grid-header,
+.day-grid-body {
+  display: grid;
+  grid-template-columns: 88px repeat(var(--zone-count), minmax(180px, 1fr));
+}
+
+.day-grid-header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+
+.header-corner,
+.time-column-header {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  padding: 12px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.header-corner {
+  font-family: "JetBrains Mono", "Courier New", monospace;
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.time-column-header strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 1.2rem;
+}
+
+.time-label,
+.slot-cell {
+  min-height: 36px;
+  border-right: 1px solid rgba(17, 17, 17, 0.45);
+  border-bottom: 1px solid rgba(17, 17, 17, 0.45);
+}
+
+.time-label {
+  padding: 8px 10px 0;
+}
+
+.slot-cell {
+  position: relative;
+  padding: 6px 10px;
+  border: 0;
+  background: var(--surface);
+  overflow: hidden;
+  transition: background-color 160ms ease-out;
+}
+
+.slot-cell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(17, 17, 17, 0.06);
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+  pointer-events: none;
+}
+
+.slot-cell.available {
+  background: var(--available);
+}
+
+.slot-cell.partial {
+  background: var(--partial);
+}
+
+.slot-cell.blocked {
+  background: var(--blocked);
+}
+
+.slot-cell.weekend {
+  background: #dddddd;
+}
+
+.slot-cell:hover,
+.slot-cell:focus-visible {
+  box-shadow: none;
+  transform: none;
+}
+
+.slot-cell:hover::after,
+.slot-cell:focus-visible::after,
+.slot-cell.selected::after {
+  opacity: 1;
+}
+
+.slot-time,
+.slot-status {
+  position: relative;
+  z-index: 1;
+}
+
+.slot-time {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.slot-status {
+  color: rgba(17, 17, 17, 0.6);
+}
+
+.selection-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.selection-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid rgba(249, 249, 247, 0.3);
+  background: rgba(249, 249, 247, 0.08);
+  font-family: "JetBrains Mono", "Courier New", monospace;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.selection-chip-draft {
+  border-style: dashed;
+}
+
+.selection-chip-remove {
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: "JetBrains Mono", "Courier New", monospace;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+
+.selection-chip-remove:hover {
+  background: rgba(249, 249, 247, 0.14);
+}
+
+textarea {
+  min-height: 240px;
+  padding: 16px;
+  resize: vertical;
+  line-height: 1.6;
+  font-family: "JetBrains Mono", "Courier New", monospace;
+  font-size: 0.92rem;
+}
+
+textarea::placeholder {
+  color: var(--muted);
+}
+
+.page-footer {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 16px;
+}
+
+.page-footer a {
+  color: inherit;
+}
+
+.page-footer p {
+  margin: 0;
+  padding: 14px 16px;
+  border-right: 1px solid var(--border);
+}
+
+.page-footer p:last-child {
+  border-right: 0;
+}
+
+@media (max-width: 1024px) {
+  .masthead {
+    grid-template-columns: 1fr;
+  }
+
+  .masthead-title {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .masthead > *:last-child {
+    border-bottom: 0;
+  }
+
+  .world-clocks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .clock-card:nth-child(4n) {
+    border-right: 1px solid var(--border);
+  }
+
+  .clock-card:nth-child(2n) {
+    border-right: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .page-shell {
+    padding: 12px;
+  }
+
+  .masthead h1 {
+    font-size: clamp(3rem, 17vw, 5rem);
+  }
+
+  .world-clocks,
+  .page-footer {
+    grid-template-columns: 1fr;
+  }
+
+  .clock-card,
+  .page-footer p {
+    border-right: 0;
+  }
+
+  .clock-card:last-child,
+  .page-footer p:last-child {
+    border-bottom: 0;
+  }
+
+  .scheduler-tools {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .day-nav,
+  .schedule-add {
+    width: 100%;
+  }
+
+  .day-nav input[type="date"],
+  .schedule-add select {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .panel-head {
+    flex-direction: column;
+  }
+
+  .date-head {
+    width: 100%;
+  }
+
+  .day-grid-header,
+  .day-grid-body {
+    grid-template-columns: 72px repeat(var(--zone-count), minmax(150px, 1fr));
+  }
+}
